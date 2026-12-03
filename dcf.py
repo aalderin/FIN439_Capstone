@@ -49,7 +49,7 @@ def print_sensitivity_grid():
         print(f"{wacc:.1%}".ljust(23) + " | " + " | ".join(cells))
 
 
-def solve_uniform_growth_shift(target_share_price):
+def solve_uniform_growth_shift(target_share_price, wacc=WACC, terminal_growth=TERMINAL_GROWTH):
     """Solve for the common additive shift to all explicit growth rates."""
     minimum_shift = -min(GROWTH_RATES) + 1e-12
     lower_bound = minimum_shift
@@ -57,7 +57,7 @@ def solve_uniform_growth_shift(target_share_price):
 
     def price_for_shift(shift):
         shifted_growth_rates = [growth + shift for growth in GROWTH_RATES]
-        return value_per_share(WACC, TERMINAL_GROWTH, shifted_growth_rates)
+        return value_per_share(wacc, terminal_growth, shifted_growth_rates)
 
     while price_for_shift(upper_bound) < target_share_price:
         upper_bound *= 2
