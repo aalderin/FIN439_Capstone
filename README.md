@@ -1,5 +1,7 @@
 # Integrated Capstone — Reproduction and Decision
 
+**AI disclosure:** I used Google Antigravity with Claude and Gemini for development and OpenAI Codex for review, code corrections, and documentation. I am responsible for reviewing the analysis and decision. **Education only; not investment advice.**
+
 The capstone connects the Project 1 NVDA valuation to the Project 2 Meridian portfolio as an **assumption-driven sensitivity**, not a proven forecast of VTI returns. The current committee action is **hold the pilot for validation and defer direct NVDA**. The system verdict is **revise / hold for validation**. See [capstone decision memo](capstone-decision-memo.md), [capstone validation record](capstone-validation.md), [evidence graph](evidence_graph.csv), and [Studio 2 review](studio_2_cold_review.md). The original Project 2 documentation follows below.
 
 ## Run the integrated capstone
@@ -22,7 +24,7 @@ Open the local address shown in the terminal. The app displays the decision and 
 
 With the bundled inputs, the CLI reports NVDA DCF **$119.17** versus **$218.06**, a **−45.35%** gap; standalone **65% SGOV / 35% VTI**, **6.79%** return and **5.62%** modeled volatility; and integrated sensitivity **45% SGOV / 55% VTI**, **6.62%** return and **8.76%** modeled volatility. The latter crosses the 8% review trigger and is not an approved allocation or a prediction of actual 65/35 volatility. Dates and assumptions require review before deployment.
 
-The command has been run in the existing local environment; an independent README-only cold run and repository access verification remain open. The linked Project 2 videos and manifest below have not yet been verified as a capstone submission.
+The command has been run in the existing local environment; see [visible output](capstone_visible_output.md) and the [capstone manifest](capstone-submission-manifest.md). An independent README-only cold run remains open. The linked Project 2 videos and manifest below have not yet been verified as a capstone submission.
 
 ---
 
