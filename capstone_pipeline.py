@@ -16,6 +16,8 @@ import portfolio
 
 ROOT_DIR = Path(__file__).resolve().parent
 DCF_PATH = ROOT_DIR / "Project 1" / "dcf.py"
+if not DCF_PATH.is_file():
+    DCF_PATH = ROOT_DIR / "dcf.py"
 PRICES_PATH = ROOT_DIR / "prices.csv"
 
 # Default integration parameters (explicitly labeled assumptions)
