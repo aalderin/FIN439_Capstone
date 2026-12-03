@@ -32,7 +32,7 @@ The local `python capstone_pipeline.py` run reproduced the baseline and scenario
 
 ## Three-minute no-AI committee defense
 
-**Status: Open — to be delivered by the student without AI.**
+**Status: Open — I will deliver this without AI.**
 
 One-card preparation: **Hold the pilot for validation and defer direct NVDA.** The standalone 65/35 portfolio is a baseline, not a deployment approval. The assumption-driven integrated scenario produces 45/55 at 8.76% modeled volatility, above the 8% review trigger. The haircut is a sensitivity rather than a proven VTI forecast; input dates and the unresolved loss rule require review. Reopen the decision after the committee reviews the assumptions, trigger and controls.
 
@@ -40,7 +40,7 @@ One-card preparation: **Hold the pilot for validation and defer direct NVDA.** T
 | --- | --- |
 | Date, audience and duration | Open |
 | Skeptical question | Open |
-| Student's answer | Open |
+| My answer | Open |
 
 ## Videos, access and DRC route
 

@@ -8,4 +8,4 @@ The haircut is a hypothetical sensitivity, not an established conversion of a va
 
 **Reopen the decision:** reconcile dates and forward-return assumptions, review the 8% trigger and unresolved 10% calendar-year loss rule with the committee, and validate the controls and reproducibility. This is an educational analysis, not investment advice.
 
-**AI use:** Google Antigravity assisted earlier development and documentation as described in the project records. OpenAI Codex assisted in organizing this capstone memo and reconciling the decision language; the student must review and own the final judgment.
+**AI use:** Google Antigravity assisted earlier development and documentation as described in the project records. OpenAI Codex assisted in organizing this capstone memo and reconciling the decision language; I am responsible for reviewing and owning the final judgment.

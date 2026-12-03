@@ -2,7 +2,7 @@
 
 > **Current decision, superseding the preliminary recommendation below:** Hold the proposed pilot for validation and defer direct NVDA investment. The 65/35 allocation is the standalone baseline; the 45/55 allocation is an assumption-driven sensitivity scenario, not an implementation recommendation. Its modeled 8.76% volatility exceeds the 8% review trigger. This does not predict the actual volatility of the 65/35 portfolio. Do not deploy or scale until the assumptions and trigger are reviewed.
 
-> **AI Disclosure:** Google Antigravity (Gemini/Claude) helped assemble the integration skeleton (`capstone_pipeline.py`, `capstone_app.py`) and locate existing Project 1 and Project 2 files. All financial judgments, validations, and the AI-off prediction below are the student's own.  
+> **AI Disclosure:** Google Antigravity (Gemini/Claude) helped assemble the integration skeleton (`capstone_pipeline.py`, `capstone_app.py`) and locate existing Project 1 and Project 2 files. All financial judgments, validations, and the AI-off prediction below are my own.  
 > **Course Disclaimer:** Educational demonstration for FIN 43900 (Purdue University), not investment advice.
 
 ---
