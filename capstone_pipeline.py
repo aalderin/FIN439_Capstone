@@ -141,10 +141,8 @@ def run_integrated_pipeline(
 
     if integrated_mix is None:
         action = "REJECT / NO FEASIBLE MIX"
-    elif integrated_mix["volatility"] > 8.0 or corporate["corporate_stance"] == "Watch—defer":
-        action = "BOUNDED PILOT / DEFER SCALING (Watch NVDA valuation drag)"
     else:
-        action = "PILOT WITHIN MANDATE"
+        action = "HOLD PILOT FOR VALIDATION / DEFER DIRECT NVDA"
 
     return {
         "corporate": corporate,

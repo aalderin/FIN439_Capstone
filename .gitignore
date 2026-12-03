@@ -1,0 +1,9 @@
+# Secrets and local environment files (never commit API keys)
+.env
+.streamlit/secrets.toml
+
+# Local virtual environments & Python caches
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
