@@ -1,6 +1,6 @@
 # Capstone decision memo — Meridian Foundation
 
-**AI disclosure:** Google Antigravity and OpenAI Codex assisted with development, review, and drafting. The student must review and take responsibility for the analysis and decision. **Education only; not investment advice.**
+**AI disclosure:** Google Antigravity and OpenAI Codex assisted with development, review, and drafting. I am responsible for reviewing the analysis and decision. **Education only; not investment advice.**
 
 **Decision:** Hold the proposed pilot for validation and defer direct NVDA investment. **System verdict:** Revise / hold for validation. The committee should not deploy or scale until it reviews the sensitivity assumptions, the 8% risk trigger, the unresolved calendar-year loss rule, and implementation controls.
 
@@ -10,4 +10,4 @@ The haircut is a hypothetical sensitivity, not an established conversion of a va
 
 **Reopen the decision:** reconcile dates and forward-return assumptions, review the 8% trigger and unresolved 10% calendar-year loss rule with the committee, and validate the controls and reproducibility. This is an educational analysis, not investment advice.
 
-**AI use:** Google Antigravity assisted earlier development and documentation as described in the project records. OpenAI Codex assisted in organizing this capstone memo and reconciling the decision language; the student must review and own the final judgment.
+**AI use:** Google Antigravity assisted earlier development and documentation as described in the project records. OpenAI Codex assisted in organizing this capstone memo and reconciling the decision language; I am responsible for reviewing and owning the final judgment.
