@@ -52,7 +52,7 @@ def run_corporate_component(
         raise ValueError("Terminal growth must be strictly less than WACC.")
 
     valuation_gap = (base_value - active_price) / active_price  # decimal, e.g. -0.4535
-    implied_shift = dcf.solve_uniform_growth_shift(active_price)
+    implied_shift = dcf.solve_uniform_growth_shift(active_price, active_wacc, active_tg)
     corporate_stance = "Initiate / Hold" if base_value >= active_price else "Watch—defer"
 
     return {
