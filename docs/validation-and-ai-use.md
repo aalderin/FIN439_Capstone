@@ -42,3 +42,15 @@ The API returned this response:
 > **Committee Challenge Question:** How does the Implied Reverse-DCF Shift of +17.02% reconcile with Project 2's baseline, given a WACC of 10.00%, and what implications does this have for the recommended finance action?
 
 The app reported **PASS** for numeric grounding (zero unprinted numbers), decision/stance consistency, and structural completeness. OpenAI Codex challenged the response: it names the valuation gap but does not explain the assumed 7.5% exposure, the 3.40-point VTI haircut, the resulting 8.76% modeled scenario volatility, or why that exceeds the review trigger. A numeric and structural pass therefore does not establish decision usefulness or validate the economic bridge. The response should be supplemented with those facts and explicitly identify the bridge as an assumption-driven sensitivity, subject to my review. This is a documented challenge, not a claim that the API produced a corrected response.
+
+## December 7, 2026 — App UI, Matrix & Guardrail Verification
+
+On December 7, 2026, Google Antigravity updated `capstone_pipeline.py`, `capstone_ai.py`, and `capstone_app.py` to add four one-click committee scenario presets (including `sgov_return_override_pct` for the Fed Rate-Cut Regime), the `wacc_vs_ai_weight_matrix` 2D stress grid, interactive sceptical committee Q&A (`build_committee_qa_prompt`), and a red-team guardrail injection button.
+
+During live Purdue GenAI Studio API testing in `capstone_app.py`, raw `$` characters inside the returned response triggered Streamlit's Markdown KaTeX math parser between `$119.17/sh` and `$218.06/sh`. I identified and fixed this display bug in `capstone_app.py` by escaping literal dollar signs (`re.sub(r"(?<!\\)\$", r"\$", ...)`) before rendering while keeping `validate_ai_response` running on the unescaped text.
+
+Verification executed locally on December 7, 2026 via `.\.venv\Scripts\python.exe`:
+- `py_compile` passed cleanly on `capstone_pipeline.py`, `capstone_ai.py`, and `capstone_app.py`.
+- `wacc_vs_ai_weight_matrix` confirmed the `10.0%` WACC row transitions from `35% VTI · 5.62% vol` (`0.0%` AI) $\rightarrow$ `55% VTI · 8.76% vol` (`7.5%` AI) $\rightarrow$ `70% VTI · 11.12% vol` (`10.0%` AI) $\rightarrow$ **`INFEASIBLE` at `12.5%+` AI**.
+- Simultaneous Fed Rate-Cut Regime (`WACC = 9.0%`, `SGOV = 2.50%`) produced `40.0% SGOV / 60.0% VTI`, `6.76%` expected return, and `9.54%` modeled volatility.
+- `validate_ai_response(..., require_all_sections=False)` passed grounded Q&A output (`0` unprinted numbers, `0` contradictions) and flagged injected hallucinated numbers (`14.75%`, `$260.00`) and decision contradictions (`"recommend adopting"`).
