@@ -1,6 +1,6 @@
-# Capstone visible output - default scenario
+# Capstone visible output — default scenario
 
-Executed locally on December 3, 2026 using `python capstone_pipeline.py`. This is a saved snapshot, not a live quote. See the [pipeline](capstone_pipeline.py), [input prices](prices.csv), and [validation record](docs/validation-and-ai-use.md).
+Executed locally on December 7, 2026 using `python capstone_pipeline.py`. This is a saved snapshot, not a live quote. See the [pipeline](capstone_pipeline.py), [input prices](prices.csv), and [validation record](docs/validation-and-ai-use.md).
 
 **Finance action:** HOLD PILOT FOR VALIDATION / DEFER DIRECT NVDA  
 **System verdict:** REVISE / HOLD FOR VALIDATION (Week 15 Integration Skeleton)

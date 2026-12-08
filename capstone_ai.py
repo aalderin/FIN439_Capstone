@@ -79,6 +79,24 @@ def build_committee_prompt(result: dict[str, object]) -> str:
     )
 
 
+def build_committee_qa_prompt(result: dict[str, object], question: str) -> str:
+    """Build an evidence-bound prompt answering one skeptical committee question."""
+    base_prompt = build_committee_prompt(result).split("=== TASK ===")[0]
+    sleeves = result.get("adjusted_sleeves", {})
+    sgov_ret = sleeves.get("SGOV", {}).get("expected_return")
+    sgov_note = f"- Active SGOV Expected Return: {float(sgov_ret):.2f}%.\n" if sgov_ret is not None else ""
+    return (
+        f"{base_prompt}"
+        f"{sgov_note}\n"
+        "=== COMMITTEE SCEPTIC QUESTION ===\n"
+        f"{question.strip()}\n\n"
+        "=== TASK ===\n"
+        "Answer the committee question directly in 3-5 crisp sentences. "
+        "Cite ONLY numbers present in the Verified Quantitative Facts above, state clearly if a claim cannot "
+        "be established from the model alone, and do not invent external statistics."
+    )
+
+
 def fetch_available_models(api_key: str, base_url: str = DEFAULT_BASE_URL) -> list[str]:
     """Query Purdue GenAI Studio /models endpoint for hosted model IDs."""
     request = Request(
@@ -151,6 +169,14 @@ def allowed_numbers(result: dict[str, object]) -> set[float]:
         round(float(handoff["adjusted_vti_return_pct"]), 2),
     }
 
+    for sleeve_key in ("unadjusted_sleeves", "adjusted_sleeves"):
+        sleeves = result.get(sleeve_key)
+        if isinstance(sleeves, dict):
+            for metrics in sleeves.values():
+                if isinstance(metrics, dict):
+                    allowed.add(round(float(metrics["expected_return"]), 2))
+                    allowed.add(round(float(metrics["volatility"]), 2))
+
     for mix_key in ("unadjusted_mix", "integrated_mix"):
         mix = result.get(mix_key)
         if isinstance(mix, dict):
@@ -162,7 +188,11 @@ def allowed_numbers(result: dict[str, object]) -> set[float]:
     return allowed
 
 
-def validate_ai_response(ai_text: str, result: dict[str, object]) -> dict[str, object]:
+def validate_ai_response(
+    ai_text: str,
+    result: dict[str, object],
+    require_all_sections: bool = True,
+) -> dict[str, object]:
     """Guardrail verifying numeric grounding, structural coverage, and decision consistency."""
     text = (ai_text or "").strip()
     if not text:
@@ -170,7 +200,7 @@ def validate_ai_response(ai_text: str, result: dict[str, object]) -> dict[str, o
             "passed": False,
             "unprinted_numbers": [],
             "contradictions": ["Empty AI response."],
-            "missing_sections": ["Cross-Component Tension", "Risks", "Challenge Question"],
+            "missing_sections": ["Cross-Component Tension", "Risks", "Challenge Question"] if require_all_sections else [],
         }
 
     # 1. Numeric grounding check (mirrors Skill/buffett_app.py regex guard)
@@ -195,14 +225,15 @@ def validate_ai_response(ai_text: str, result: dict[str, object]) -> dict[str, o
         if any(phrase in lower for phrase in ("initiate nvda", "buy nvda directly")):
             contradictions.append("AI recommended buying NVDA directly despite Project 1 'Watch—defer' stance.")
 
-    # 3. Structural coverage check
+    # 3. Structural coverage check (enforced for the 3-part brief, optional for direct Q&A)
     missing_sections: list[str] = []
-    if not any(word in lower for word in ("tension", "dcf", "valuation", "disagree", "contrast", "gap")):
-        missing_sections.append("Cross-Component Tension")
-    if not any(word in lower for word in ("risk", "limitation", "correlation", "cash", "loss")):
-        missing_sections.append("Qualitative / Unmodeled Risks")
-    if "?" not in text:
-        missing_sections.append("Committee Challenge Question (expected a question mark)")
+    if require_all_sections:
+        if not any(word in lower for word in ("tension", "dcf", "valuation", "disagree", "contrast", "gap")):
+            missing_sections.append("Cross-Component Tension")
+        if not any(word in lower for word in ("risk", "limitation", "correlation", "cash", "loss")):
+            missing_sections.append("Qualitative / Unmodeled Risks")
+        if "?" not in text:
+            missing_sections.append("Committee Challenge Question (expected a question mark)")
 
     passed = not unprinted and not contradictions and not missing_sections
     return {

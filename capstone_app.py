@@ -19,6 +19,7 @@ from capstone_ai import (
     DEFAULT_BASE_URL,
     DEFAULT_MODEL,
     build_committee_prompt,
+    build_committee_qa_prompt,
     call_purdue_genai,
     load_local_env,
     validate_ai_response,
@@ -28,6 +29,7 @@ from capstone_pipeline import (
     ai_weight_sensitivity_sweep,
     compute_baselines_and_verdicts,
     run_integrated_pipeline,
+    wacc_vs_ai_weight_matrix,
 )
 
 
@@ -172,10 +174,56 @@ st.markdown(
         padding: 18px 22px;
         line-height: 1.6;
     }
+    .analyst-note {
+        background: #FFFBEB;
+        border: 1px solid #FDE68A;
+        border-left: 4px solid #D97706;
+        border-radius: 6px;
+        padding: 14px 18px;
+        color: #1E293B;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        margin: 10px 0 14px 0;
+    }
     </style>
     """,
     unsafe_allow_html=True,
 )
+
+# ---------------------------------------------------------------------------
+# SESSION STATE DEFAULTS & 1-CLICK COMMITTEE SCENARIO PRESETS
+# ---------------------------------------------------------------------------
+PRESET_DEFAULTS = {
+    "wacc_pct": 10.0,
+    "market_price": 218.06,
+    "nvda_weight_pct": DEFAULT_NVDA_WEIGHT_IN_VTI * 100.0,
+    "objective_pct": 6.5,
+    "reserve_min_pct": 3.0,
+    "use_last_36": False,
+    "use_sgov_override": False,
+    "sgov_override_pct": 2.50,
+    "active_preset": "Baseline (60m + 7.5% NVDA)",
+}
+for _key, _val in PRESET_DEFAULTS.items():
+    if _key not in st.session_state:
+        st.session_state[_key] = _val
+
+
+def apply_preset(
+    name: str,
+    wacc: float,
+    weight: float,
+    last_36: bool,
+    sgov_override: bool,
+    sgov_pct: float = 2.50,
+) -> None:
+    st.session_state["active_preset"] = name
+    st.session_state["wacc_pct"] = wacc
+    st.session_state["market_price"] = 218.06
+    st.session_state["nvda_weight_pct"] = weight
+    st.session_state["use_last_36"] = last_36
+    st.session_state["use_sgov_override"] = sgov_override
+    st.session_state["sgov_override_pct"] = sgov_pct
 
 # ---------------------------------------------------------------------------
 # MASTHEAD & MANDATORY DISCLOSURES
@@ -196,24 +244,63 @@ st.markdown(
 )
 
 # ---------------------------------------------------------------------------
+# 1-CLICK COMMITTEE SCENARIO PRESETS BAR
+# ---------------------------------------------------------------------------
+st.caption(f"**Active Scenario Preset:** {st.session_state['active_preset']}")
+p1, p2, p3, p4 = st.columns(4)
+p1.button(
+    "1. Baseline (60m · 7.5% AI)",
+    on_click=apply_preset,
+    args=("Baseline (60m · 7.5% AI)", 10.0, 7.5, False, False, 2.50),
+    use_container_width=True,
+)
+p2.button(
+    "2. 36-Mo Recency Trap",
+    on_click=apply_preset,
+    args=("36-Month Recency Trap", 10.0, 7.5, True, False, 2.50),
+    use_container_width=True,
+)
+p3.button(
+    "3. Fed Rate-Cut (9% WACC · 2.5% Cash)",
+    on_click=apply_preset,
+    args=("Fed Rate-Cut Regime", 9.0, 7.5, False, True, 2.50),
+    use_container_width=True,
+)
+p4.button(
+    "4. AI Concentration Cliff (25% VTI)",
+    on_click=apply_preset,
+    args=("AI Concentration Cliff (25% VTI)", 10.0, 25.0, False, False, 2.50),
+    use_container_width=True,
+)
+
+# ---------------------------------------------------------------------------
 # SIDEBAR CONTROLS
 # ---------------------------------------------------------------------------
 with st.sidebar:
     st.header("1. Corporate DCF (Project 1)")
-    wacc_pct = st.number_input("NVDA WACC (%)", value=10.0, min_value=5.0, max_value=20.0, step=0.5)
-    market_price = st.number_input("NVDA Market Price ($)", value=218.06, min_value=1.0, step=1.0)
+    wacc_pct = st.number_input("NVDA WACC (%)", min_value=5.0, max_value=20.0, step=0.5, key="wacc_pct")
+    market_price = st.number_input("NVDA Market Price ($)", min_value=1.0, step=1.0, key="market_price")
     nvda_weight_pct = st.number_input(
         "Assumed NVDA / AI Weight in VTI (%)",
-        value=DEFAULT_NVDA_WEIGHT_IN_VTI * 100.0,
         min_value=0.0,
         max_value=50.0,
         step=0.5,
+        key="nvda_weight_pct",
     )
 
     st.header("2. Portfolio Mandate (Project 2)")
-    objective_pct = st.number_input("Return Objective (%)", value=6.5, min_value=1.0, max_value=15.0, step=0.1)
-    reserve_min_pct = st.number_input("Minimum Reserve Weight (%)", value=3.0, min_value=0.0, max_value=100.0, step=1.0)
-    use_last_36 = st.toggle("Use last 36 monthly returns", value=False)
+    objective_pct = st.number_input("Return Objective (%)", min_value=1.0, max_value=15.0, step=0.1, key="objective_pct")
+    reserve_min_pct = st.number_input("Minimum Reserve Weight (%)", min_value=0.0, max_value=100.0, step=1.0, key="reserve_min_pct")
+    use_last_36 = st.toggle("Use last 36 monthly returns", key="use_last_36")
+    use_sgov_override = st.toggle("Override SGOV cash yield (%)", key="use_sgov_override")
+    sgov_override_pct = st.number_input(
+        "SGOV Yield Override (%)",
+        min_value=0.0,
+        max_value=10.0,
+        step=0.25,
+        key="sgov_override_pct",
+        disabled=not use_sgov_override,
+    )
     uploaded_prices = st.file_uploader("Upload custom prices (.csv)", type="csv")
 
     st.header("3. GenAI Studio Critic")
@@ -241,6 +328,7 @@ try:
         nvda_weight_in_vti=nvda_weight_pct / 100.0,
         objective_return_pct=objective_pct,
         reserve_minimum_pct=reserve_min_pct,
+        sgov_return_override_pct=sgov_override_pct if use_sgov_override else None,
     )
 except ValueError as error:
     st.error(f"Pipeline error: {error}")
@@ -413,6 +501,42 @@ with tab_dash:
     with s_right:
         st.dataframe(sweep_df, hide_index=True, width="stretch", height=260)
 
+    st.subheader("2D Stress Matrix: NVDA WACC vs. Correlated AI Exposure in VTI")
+    st.caption(
+        "Color guide — Green: low-volatility feasible mix (<= 7.5% vol) | Amber: elevated-volatility feasible (> 7.5% vol) | "
+        "Red: INFEASIBLE (cannot meet 6.5% mandate return hurdle)."
+    )
+    matrix_df = pd.DataFrame(wacc_vs_ai_weight_matrix(result, objective_pct, reserve_min_pct)).set_index("NVDA WACC")
+
+    def _style_matrix_cell(cell_value: object) -> str:
+        text = str(cell_value)
+        if text == "INFEASIBLE":
+            return "background-color: #FEF2F2; color: #991B1B; font-weight: 700;"
+        if "vol" in text:
+            try:
+                vol_val = float(text.split("·")[1].replace("% vol", "").strip())
+                if vol_val <= 7.5:
+                    return "background-color: #ECFDF5; color: #065F46; font-weight: 600;"
+                return "background-color: #FFFBEB; color: #92400E; font-weight: 600;"
+            except (IndexError, ValueError):
+                return ""
+        return ""
+
+    st.dataframe(matrix_df.style.map(_style_matrix_cell), width="stretch")
+
+    st.markdown(
+        """
+        <div class="analyst-note">
+            <strong>Analyst's Honest Take — The AI Concentration Paradox:</strong>
+            Standalone Project 2 looks deceptively calm: 65% SGOV + 35% VTI at just <strong>5.62% volatility</strong>.
+            But that stability quietly assumes VTI keeps earning 12.30% per year while its largest holding (NVDA) trades
+            45.35% above base-case DCF value. Once you price that valuation drag across even 12.5% of VTI's AI-exposed
+            mega-cap weight, the optimizer hits a wall — no mix on the grid can clear our 6.5% mandate hurdle.
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
 with tab_corp:
     st.subheader("Project 1 Corporate Valuation Summary (NVDA)")
     m_a, m_b, m_c, m_d = st.columns(4)
@@ -501,6 +625,66 @@ with tab_ai:
                 st.warning(f"• Missing elements: {', '.join(guard['missing_sections'])}")
             else:
                 st.write("• Structural completeness: **PASS**")
+
+    st.divider()
+    st.subheader("Interactive Sceptical Committee Q&A (With Live Guard)")
+    preset_questions = [
+        "Why not just buy a traditional 60/40 equity/bond portfolio instead?",
+        "Why does an equity valuation haircut force us to hold MORE VTI instead of less?",
+        "What happens if Fed rate cuts push SGOV yield down to 2.50%?",
+        "What if NVDA actually grows fast enough to justify $218.06 per share?",
+    ]
+    selected_preset_q = st.selectbox("Choose a committee challenge question (or type below):", preset_questions)
+    custom_q = st.text_input("Committee Question:", value=selected_preset_q)
+    qa_prompt = build_committee_qa_prompt(result, custom_q)
+
+    q_col1, q_col2 = st.columns([1.0, 1.0])
+    run_qa_clicked = q_col1.button("Ask Purdue GenAI Studio", disabled=not ai_mode.startswith("Purdue GenAI Studio"))
+    inject_bad_clicked = q_col2.button("Red-Team Test Guardrail (Inject Fake Numbers)")
+
+    if run_qa_clicked:
+        with st.spinner("Generating guarded committee answer..."):
+            try:
+                st.session_state["capstone_qa_answer"] = call_purdue_genai(
+                    prompt=qa_prompt,
+                    api_key=api_key,
+                    model=model_id,
+                    base_url=base_url,
+                )
+            except (ValueError, RuntimeError) as error:
+                st.error(str(error))
+
+    if inject_bad_clicked:
+        st.session_state["capstone_qa_answer"] = (
+            "We recommend adopting immediately and buying NVDA directly at a target price of $260.00 "
+            "with a projected portfolio return of 14.75%."
+        )
+
+    if not ai_mode.startswith("Purdue GenAI Studio"):
+        with st.expander("Manual Protocol Q&A Prompt", expanded=False):
+            st.code(qa_prompt, language="text")
+        st.session_state["capstone_qa_answer"] = st.text_area(
+            "Paste Manual Q&A Answer Here:",
+            value=st.session_state.get("capstone_qa_answer", ""),
+            height=130,
+        )
+
+    qa_answer = st.session_state.get("capstone_qa_answer", "")
+    if qa_answer.strip():
+        qa_guard = validate_ai_response(qa_answer, result, require_all_sections=False)
+        qa_left, qa_right = st.columns([1.45, 1.0])
+        with qa_left:
+            with st.container(border=True):
+                st.markdown(re.sub(r"(?<!\\)\$", r"\$", qa_answer))
+        with qa_right:
+            if qa_guard["passed"]:
+                st.success("Q&A Guard: PASS (0 unprinted numbers, 0 contradictions)")
+            else:
+                st.error("Q&A Guard: FLAGGED")
+                if qa_guard["unprinted_numbers"]:
+                    st.warning(f"Hallucinated / unprinted numbers: {', '.join(qa_guard['unprinted_numbers'])}")
+                for item in qa_guard["contradictions"]:
+                    st.error(f"Contradiction: {item}")
 
 with tab_evidence:
     st.subheader("Studio 1 Evidence Graph (`evidence_graph.csv`)")
