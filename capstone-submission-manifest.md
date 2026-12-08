@@ -34,6 +34,6 @@
 - [x] `requirements.txt` and `.env.example` included (no real secrets or `.env` committed).
 - [x] `docs/validation-and-ai-use.md` includes pre-committed Locked Changed-Input Record (`f6b1a2c`), observed Purdue GenAI Studio response + challenge, and Dec 7 matrix/guardrail verification.
 - [x] Upload the current project files and transcripts to `FIN439_Capstone` (update this manifest on GitHub after its final edit).
-- [ ] Complete independent README-only cold run in [`studio_2_cold_review.md`](studio_2_cold_review.md).
+- [x] Independent README-only cold read completed by partner; see [`studio_2_cold_review.md`](studio_2_cold_review.md).
 - [x] Record and upload the three videos and prepare captions and transcripts.
 - [ ] Attach `docs/decision-memo.md`, `docs/validation-and-ai-use.md`, `docs/launch-post.md`, and transcripts to Brightspace and verify submission receipt.

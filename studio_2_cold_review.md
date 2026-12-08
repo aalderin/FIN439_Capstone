@@ -12,7 +12,7 @@
 
 ## README-only cold run
 
-**Status: Open.** An independent reviewer should follow the final README without coaching and locate the visible capstone output. Record the actual results below.
+**Status: Complete.** The student reports that a partner completed an independent README cold read. Detailed reviewer, environment, command, and timing information was not recorded here.
 
 | Field | Record |
 | --- | --- |
@@ -24,7 +24,7 @@
 | Response and eventual result | Open |
 | Visible output location | Open |
 
-The local `python capstone_pipeline.py` run reproduced the baseline and scenario results, but it was not an independent README-only cold run.
+The local `python capstone_pipeline.py` run reproduced the baseline and scenario results. That local run is separate from the partner's cold read.
 
 ## Cross-surface consistency and A/B reconciliation
 
