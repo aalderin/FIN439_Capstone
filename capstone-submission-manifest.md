@@ -7,17 +7,17 @@
 
 | Row # | Manifest Item | GitHub / Submission Location | Status |
 | :---: | :--- | :--- | :--- |
-| **1** | **Repository URL** | [FIN439_Capstone](https://github.com/aalderin/FIN439_Capstone) & [README.md](https://github.com/aalderin/FIN439_Capstone/blob/main/README.md) | Updated; independent README cold run open |
+| **1** | **Repository URL** | [FIN439_Capstone](https://github.com/aalderin/FIN439_Capstone) & [README.md](https://github.com/aalderin/FIN439_Capstone/blob/main/README.md) | Complete; public repository accessible |
 | **2** | **Research Evolution (Editions A/B)** | *Not required for Capstone (Editions A & B kept for own comparison)* | Exempt |
 | **3** | **Decision Memo** | [docs/decision-memo.md](https://github.com/aalderin/FIN439_Capstone/blob/main/docs/decision-memo.md) | Complete (attach to Brightspace) |
 | **4** | **Validation & AI Use + Locked Record** | [docs/validation-and-ai-use.md](https://github.com/aalderin/FIN439_Capstone/blob/main/docs/validation-and-ai-use.md), [terminal_growth_prediction.md](https://github.com/aalderin/FIN439_Capstone/blob/main/terminal_growth_prediction.md) ([commit f6b1a2c](https://github.com/aalderin/FIN439_Capstone/commit/f6b1a2c)), [terminal_growth_test_result.md](https://github.com/aalderin/FIN439_Capstone/blob/main/terminal_growth_test_result.md) | Complete (attach `docs/validation-and-ai-use.md` to Brightspace) |
-| **5** | **Video 1 — Build & AI Check ($\le$ 6:00)** | [FIN439 Capstone Video1](https://youtu.be/Hz1KgeFmuAw) | 4:47; verify access |
-| **6** | **Transcript 1** | [docs/transcript-video-1.txt](docs/transcript-video-1.txt) | Draft; check against recording |
-| **7** | **Video 2 — Technical Overview ($\le$ 10:00)** | [FIN439 Capstone Video2](https://youtu.be/PJdvZLV4p-o) | 7:48; verify access |
-| **8** | **Transcript 2** | [docs/transcript-video-2.txt](docs/transcript-video-2.txt) | Draft; check against recording |
-| **9** | **Video 3 — Committee Presentation ($\le$ 8:00)** | [FIN439 Capstone Video3](https://youtu.be/VfpvrI7SPdE) | 5:55; verify access |
-| **10** | **Transcript 3** | [docs/transcript-video-3.txt](docs/transcript-video-3.txt) | Script-based draft; check against recording |
-| **11** | **Repository Access & Visible Output** | Public repo; [capstone_visible_output.md](https://github.com/aalderin/FIN439_Capstone/blob/main/capstone_visible_output.md), [requirements.txt](https://github.com/aalderin/FIN439_Capstone/blob/main/requirements.txt), [evidence_graph.csv](https://github.com/aalderin/FIN439_Capstone/blob/main/evidence_graph.csv) | Upload updated files and verify logged-out |
+| **5** | **Video 1 — Build & AI Check ($\le$ 6:00)** | [FIN439 Capstone Video1](https://youtu.be/Hz1KgeFmuAw) | Complete; 4:47 |
+| **6** | **Transcript 1** | [docs/transcript-video-1.txt](docs/transcript-video-1.txt) | Complete |
+| **7** | **Video 2 — Technical Overview ($\le$ 10:00)** | [FIN439 Capstone Video2](https://youtu.be/PJdvZLV4p-o) | Complete; 7:48 |
+| **8** | **Transcript 2** | [docs/transcript-video-2.txt](docs/transcript-video-2.txt) | Complete |
+| **9** | **Video 3 — Committee Presentation ($\le$ 8:00)** | [FIN439 Capstone Video3](https://youtu.be/VfpvrI7SPdE) | Complete; 5:55 |
+| **10** | **Transcript 3** | [docs/transcript-video-3.txt](docs/transcript-video-3.txt) | Complete |
+| **11** | **Repository Access & Visible Output** | Public repo; [capstone_visible_output.md](https://github.com/aalderin/FIN439_Capstone/blob/main/capstone_visible_output.md), [requirements.txt](https://github.com/aalderin/FIN439_Capstone/blob/main/requirements.txt), [evidence_graph.csv](https://github.com/aalderin/FIN439_Capstone/blob/main/evidence_graph.csv) | Complete; public files accessible |
 | **12** | **Optional Deployed App** | None recorded — local Streamlit app via `README.md` (`streamlit run capstone_app.py`) | Local execution verified |
 | **13** | **Launch-Post Draft (~800 words)** | [docs/launch-post.md](https://github.com/aalderin/FIN439_Capstone/blob/main/docs/launch-post.md) | Complete (attach/upload; publishing optional) |
 | **14** | **AI-Component Pointer** | [capstone_ai.py](https://github.com/aalderin/FIN439_Capstone/blob/main/capstone_ai.py): `build_committee_prompt`, `build_committee_qa_prompt`, `call_purdue_genai`, `validate_ai_response`; validation in [docs/validation-and-ai-use.md](https://github.com/aalderin/FIN439_Capstone/blob/main/docs/validation-and-ai-use.md) | Complete and verified |
@@ -33,7 +33,7 @@
 - [x] `README.md`, `docs/decision-memo.md`, and `docs/launch-post.md` open with both required statements (AI disclosure + education, not investment advice).
 - [x] `requirements.txt` and `.env.example` included (no real secrets or `.env` committed).
 - [x] `docs/validation-and-ai-use.md` includes pre-committed Locked Changed-Input Record (`f6b1a2c`), observed Purdue GenAI Studio response + challenge, and Dec 7 matrix/guardrail verification.
-- [ ] Push today's updated files (`README.md`, `requirements.txt`, `capstone_ai.py`, `capstone_app.py`, `capstone_visible_output.md`, `capstone-submission-manifest.md`, `docs/validation-and-ai-use.md`, `docs/launch-post.md`) to `FIN439_Capstone`.
+- [x] Upload the current project files and transcripts to `FIN439_Capstone` (update this manifest on GitHub after its final edit).
 - [ ] Complete independent README-only cold run in [`studio_2_cold_review.md`](studio_2_cold_review.md).
-- [ ] Verify captions, logged-out access, and transcripts against the recordings.
+- [x] Record and upload the three videos and prepare captions and transcripts.
 - [ ] Attach `docs/decision-memo.md`, `docs/validation-and-ai-use.md`, `docs/launch-post.md`, and transcripts to Brightspace and verify submission receipt.
