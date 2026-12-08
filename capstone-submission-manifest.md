@@ -9,7 +9,7 @@
 | :---: | :--- | :--- | :--- |
 | **1** | **Repository URL** | [FIN439_Capstone](https://github.com/aalderin/FIN439_Capstone) & [README.md](https://github.com/aalderin/FIN439_Capstone/blob/main/README.md) | Complete; public repository accessible |
 | **2** | **Research Evolution (Editions A/B)** | *Not required for Capstone (Editions A & B kept for own comparison)* | Exempt |
-| **3** | **Decision Memo** | [docs/decision-memo.md](https://github.com/aalderin/FIN439_Capstone/blob/main/docs/decision-memo.md) | Complete (attach to Brightspace) |
+| **3** | **Decision Memo** | [capstone-decision-memo.md](https://github.com/aalderin/FIN439_Capstone/blob/main/capstone-decision-memo.md); repository copy: [docs/decision-memo.md](https://github.com/aalderin/FIN439_Capstone/blob/main/docs/decision-memo.md) | Complete (attach capstone-decision-memo.md to Brightspace) |
 | **4** | **Validation & AI Use + Locked Record** | [docs/validation-and-ai-use.md](https://github.com/aalderin/FIN439_Capstone/blob/main/docs/validation-and-ai-use.md), [terminal_growth_prediction.md](https://github.com/aalderin/FIN439_Capstone/blob/main/terminal_growth_prediction.md) ([commit f6b1a2c](https://github.com/aalderin/FIN439_Capstone/commit/f6b1a2c)), [terminal_growth_test_result.md](https://github.com/aalderin/FIN439_Capstone/blob/main/terminal_growth_test_result.md) | Complete (attach `docs/validation-and-ai-use.md` to Brightspace) |
 | **5** | **Video 1 — Build & AI Check ($\le$ 6:00)** | [FIN439 Capstone Video1](https://youtu.be/Hz1KgeFmuAw) | Complete; 4:47 |
 | **6** | **Transcript 1** | [docs/transcript-video-1.txt](docs/transcript-video-1.txt) | Complete |
@@ -36,4 +36,4 @@
 - [x] Upload the current project files and transcripts to `FIN439_Capstone` (update this manifest on GitHub after its final edit).
 - [x] Independent README-only cold read completed by partner; see [`studio_2_cold_review.md`](studio_2_cold_review.md).
 - [x] Record and upload the three videos and prepare captions and transcripts.
-- [ ] Attach `docs/decision-memo.md`, `docs/validation-and-ai-use.md`, `docs/launch-post.md`, and transcripts to Brightspace and verify submission receipt.
+- [ ] Attach `capstone-decision-memo.md`, `docs/validation-and-ai-use.md`, `docs/launch-post.md`, and transcripts to Brightspace and verify submission receipt.
